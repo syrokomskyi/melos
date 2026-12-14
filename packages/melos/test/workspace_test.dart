@@ -8,7 +8,7 @@ import 'package:melos/src/common/glob.dart';
 import 'package:melos/src/common/utils.dart';
 import 'package:melos/src/workspace.dart';
 import 'package:path/path.dart' as p;
-import 'package:platform/testing.dart';
+import 'package:platform/platform.dart';
 import 'package:pubspec/pubspec.dart';
 import 'package:test/test.dart';
 
@@ -194,7 +194,7 @@ The packages that caused the problem are:
             final workspace = VirtualWorkspaceBuilder('').build();
             expect(workspace.sdkPath, '/sdks/env');
           },
-          platform: TestPlatform.fromPlatform(const Platform())
+          platform: FakePlatform.fromPlatform(const LocalPlatform())
             ..environment[EnvironmentVariableKey.melosSdkPath] = '/sdks/env',
         );
       });
@@ -209,7 +209,7 @@ The packages that caused the problem are:
             ).build();
             expect(workspace.path, '/sdk$pathEnvVarSeparator/bin');
           },
-          platform: TestPlatform.fromPlatform(const Platform())
+          platform: FakePlatform.fromPlatform(const LocalPlatform())
             ..environment[EnvironmentVariableKey.path] = '/bin',
         );
       });
