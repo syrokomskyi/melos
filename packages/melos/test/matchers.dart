@@ -29,6 +29,24 @@ Matcher ignoringDependencyMessages(String expected) {
   );
 }
 
+/// Normalize `dart format` execution durations, e.g. the "0.07 seconds" in
+/// "Formatted 1 file (1 changed) in 0.07 seconds." — the duration varies
+/// between runs and is not indicative of a test failure.
+Matcher ignoringFormatDurations(String expected) {
+  String normalize(String s) => s.replaceAll(
+        RegExp(r'in \d+(\.\d+)? seconds'),
+        'in <duration> seconds',
+      );
+  return predicate(
+    (actual) {
+      final normalizedActual = normalize(actual.toString());
+      final normalizedExpected = normalize(expected);
+      return ignoringAnsii(normalizedExpected).matches(normalizedActual, {});
+    },
+    'ignores dart format execution durations',
+  );
+}
+
 Matcher packageNamed(Object? matcher) => _PackageNameMatcher(matcher);
 
 Matcher ignoringAnsii(Object? matcher) {
