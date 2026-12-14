@@ -28,7 +28,7 @@ FutureOr<void> Function() withMockFs(FutureOr<void> Function() testBody) {
 ///
 /// Alternatively, set [IOOverrides.global] to a [MockFs] instance in your
 /// test's `setUp`, and to `null` in the `tearDown`.
-class MockFs extends IOOverrides {
+final class MockFs extends IOOverrides {
   /// Note that we only support [MemoryFileSystem]s, because a local file system
   /// would create infinite loops IOOverride -> FS -> IOOverride -> FS...
   final MemoryFileSystem fs = MemoryFileSystem(
