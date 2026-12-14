@@ -8,7 +8,7 @@ import 'package:melos/src/common/io.dart';
 import 'package:melos/src/common/platform.dart';
 import 'package:melos/src/common/utils.dart';
 import 'package:path/path.dart' as p;
-import 'package:platform/platform.dart';
+import 'package:platform/testing.dart';
 import 'package:pubspec/pubspec.dart';
 import 'package:test/test.dart';
 
@@ -174,7 +174,7 @@ melos run test_script
             ),
           );
         },
-        platform: FakePlatform.fromPlatform(const LocalPlatform())
+        platform: TestPlatform.fromPlatform(const Platform())
           ..environment[EnvironmentVariableKey.melosPackages] = 'b,c',
       ),
     );

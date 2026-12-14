@@ -5,7 +5,7 @@ import 'package:melos/melos.dart';
 import 'package:melos/src/common/http.dart';
 import 'package:melos/src/common/pub_credential.dart';
 import 'package:melos/src/package.dart';
-import 'package:platform/platform.dart';
+import 'package:platform/testing.dart';
 import 'package:pub_semver/pub_semver.dart';
 import 'package:test/test.dart';
 
@@ -123,7 +123,7 @@ void main() {
 
             expect(pubPackage?.name, isNotEmpty);
           },
-          platform: FakePlatform.fromPlatform(const LocalPlatform())
+          platform: TestPlatform.fromPlatform(const Platform())
             ..environment['PUB_HOSTED_URL'] = 'http://localhost:8080',
         ),
       );
@@ -210,7 +210,7 @@ void main() {
 
             expect(pubPackage?.name, isNotEmpty);
           },
-          platform: FakePlatform.fromPlatform(const LocalPlatform())
+          platform: TestPlatform.fromPlatform(const Platform())
             ..environment['PUB_HOSTED_URL'] = fakeCredential.url.toString(),
         ),
       );

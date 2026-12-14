@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:meta/meta.dart';
 import 'package:platform/platform.dart';
+import 'package:platform/testing.dart';
 
 @visibleForTesting
 const currentPlatformZoneKey = #currentPlatform;
@@ -11,4 +12,4 @@ const currentPlatformZoneKey = #currentPlatform;
 /// Can be stubbed during tests by setting a the [currentPlatformZoneKey] zone
 /// value a [Platform] instance.
 Platform get currentPlatform =>
-    Zone.current[currentPlatformZoneKey] as Platform? ?? const LocalPlatform();
+    Zone.current[currentPlatformZoneKey] as Platform? ?? const Platform();
